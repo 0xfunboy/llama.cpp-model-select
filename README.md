@@ -1,5 +1,7 @@
 # Local LLM Autopilot for llama.cpp
 
+[Fit and evaluation guide](docs/local-llm-autopilot.md) · [Quick start](#quick-start) · [Strix Halo cluster design](docs/strix-halo-cluster.md)
+
 ## Which local model should I run?
 
 This fork answers that question on the hardware in front of you. Point it at one
@@ -34,8 +36,12 @@ existing URLs, but they are not separate top-level products. Diagnostics is
 available from Optimize. Least-cost routing is shown only after the machine has
 qualified evidence for it.
 
-Everything is offline-first. Runtime state lives under the platform XDG data and
-state directories; sanitized JSON is an import/export format, not a second store.
+When comparing two machines, start with the same model, context and workload.
+A fit estimate helps shortlist candidates. Compare streaming runs for latency
+and throughput, then read the task scores before carrying a preset to another host.
+
+The tools work offline with downloaded models. Runtime state lives in the
+platform XDG data and state directories. Use sanitized JSON for export and import.
 See [the operator and migration guide](docs/local-llm-autopilot.md).
 
 Development pushes use one fork-specific workflow for UI, CPU/server, Vulkan and CUDA compile checks.
